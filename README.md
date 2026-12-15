@@ -1,6 +1,20 @@
-# RTM apps and plugins
+# RTM apps and plugins for Anarchy Online
 
-Apps and plugins by RTM, freely shared. Each folder holds one app or plugin:
+Free tools by RTM for playing Anarchy Online with several characters at once (multiboxing):
+a launcher that starts and logs in all your clients, and AO# plugins that let one hotkey act on
+every character.
+
+This is the one place to get the latest version of each of them. Every app and plugin is here in
+two forms:
+
+- **Ready to run:** download the zip, unzip, follow the README inside. No building needed.
+- **Source code:** review it, change it or build it yourself.
+
+Everything is freely shared: use it, copy it, change it.
+
+## Layout
+
+Each folder holds one app or plugin:
 
 - `releases/` - ready-to-run zips (latest and earlier versions)
 - `src/` - the source of the latest version, for those who want to review it or build it themselves

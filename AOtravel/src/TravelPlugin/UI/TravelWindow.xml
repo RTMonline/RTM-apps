@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<View view_layout="vertical" h_alignment="LEFT" v_alignment="TOP" max_size="Point(16000,-1)" layout_borders="Rect(8,8,8,8)">
+		<TextView name="CharLine" value="Character:" max_size="Point(16000,-1)" layout_borders="Rect(4,2,4,2)"/>
+		<CheckBox name="JoinIn" label="Join in when a travel key is pressed on any of my characters" layout_borders="Rect(4,4,4,4)"/>
+		<CheckBox name="AcceptInvites" label="Accept team invites from anyone (buffers, warpers)" layout_borders="Rect(4,0,4,4)"/>
+		<View view_layout="horizontal" h_alignment="LEFT" v_alignment="CENTER" max_size="Point(16000,-1)" layout_borders="Rect(4,2,4,4)">
+			<TextView value="Nano filter:" layout_borders="Rect(0,0,6,0)"/>
+			<View view_layout="vertical" min_size="Point(150,-1)" max_size="Point(16000,-1)" layout_borders="Rect(0,0,6,0)">
+				<TextInputView name="Filter" layout_borders="Rect(0,0,0,0)"/>
+			</View>
+			<Button name="Refresh" label="Refresh lists" layout_borders="Rect(0,0,0,0)"/>
+		</View>
+		<View view_layout="horizontal" h_alignment="LEFT" v_alignment="CENTER" layout_borders="Rect(4,2,4,4)">
+			<Button name="CancelAll" label="Cancel travel nanos (all characters)" layout_borders="Rect(0,0,6,0)"/>
+			<TextView value="or type /travel off" layout_borders="Rect(0,0,0,0)"/>
+		</View>
+		<TextView value="Hotkey   Source (Nano / Item / Camp)   Option on this character" layout_borders="Rect(4,6,4,0)"/>
+		<View view_layout="horizontal" h_alignment="LEFT" v_alignment="CENTER" max_size="Point(16000,-1)" layout_borders="Rect(4,8,4,0)">
+			<TextView value="Ctrl+I" min_size="Point(56,-1)" max_size="Point(56,-1)" layout_borders="Rect(2,0,6,0)"/>
+			<Button name="Kind0" label="Nano" layout_borders="Rect(0,0,6,0)"/>
+			<View view_layout="vertical" min_size="Point(220,-1)" max_size="Point(16000,-1)" layout_borders="Rect(0,0,6,0)">
+				<DropdownMenu name="Pick0" layout_borders="Rect(0,0,0,0)"/>
+			</View>
+			<Button name="Test0" label="Test" layout_borders="Rect(0,0,0,0)"/>
+		</View>
+		<TextView name="Set0" value="" max_size="Point(16000,-1)" layout_borders="Rect(68,2,4,0)"/>
+		<View view_layout="horizontal" h_alignment="LEFT" v_alignment="CENTER" max_size="Point(16000,-1)" layout_borders="Rect(4,8,4,0)">
+			<TextView value="Ctrl+O" min_size="Point(56,-1)" max_size="Point(56,-1)" layout_borders="Rect(2,0,6,0)"/>
+			<Button name="Kind1" label="Nano" layout_borders="Rect(0,0,6,0)"/>
+			<View view_layout="vertical" min_size="Point(220,-1)" max_size="Point(16000,-1)" layout_borders="Rect(0,0,6,0)">
+				<DropdownMenu name="Pick1" layout_borders="Rect(0,0,0,0)"/>
+			</View>
+			<Button name="Test1" label="Test" layout_borders="Rect(0,0,0,0)"/>
+		</View>
+		<TextView name="Set1" value="" max_size="Point(16000,-1)" layout_borders="Rect(68,2,4,0)"/>
+		<View view_layout="horizontal" h_alignment="LEFT" v_alignment="CENTER" max_size="Point(16000,-1)" layout_borders="Rect(4,8,4,0)">
+			<TextView value="Ctrl+P" min_size="Point(56,-1)" max_size="Point(56,-1)" layout_borders="Rect(2,0,6,0)"/>
+			<Button name="Kind2" label="Nano" layout_borders="Rect(0,0,6,0)"/>
+			<View view_layout="vertical" min_size="Point(220,-1)" max_size="Point(16000,-1)" layout_borders="Rect(0,0,6,0)">
+				<DropdownMenu name="Pick2" layout_borders="Rect(0,0,0,0)"/>
+			</View>
+			<Button name="Test2" label="Test" layout_borders="Rect(0,0,0,0)"/>
+		</View>
+		<TextView name="Set2" value="" max_size="Point(16000,-1)" layout_borders="Rect(68,2,4,0)"/>
+		<View view_layout="horizontal" h_alignment="LEFT" v_alignment="CENTER" max_size="Point(16000,-1)" layout_borders="Rect(4,8,4,0)">
+			<TextView value="Ctrl+L" min_size="Point(56,-1)" max_size="Point(56,-1)" layout_borders="Rect(2,0,6,0)"/>
+			<Button name="Kind3" label="Nano" layout_borders="Rect(0,0,6,0)"/>
+			<View view_layout="vertical" min_size="Point(220,-1)" max_size="Point(16000,-1)" layout_borders="Rect(0,0,6,0)">
+				<DropdownMenu name="Pick3" layout_borders="Rect(0,0,0,0)"/>
+			</View>
+			<Button name="Test3" label="Test" layout_borders="Rect(0,0,0,0)"/>
+		</View>
+		<TextView name="Set3" value="" max_size="Point(16000,-1)" layout_borders="Rect(68,2,4,0)"/>
+		<View view_layout="horizontal" h_alignment="LEFT" v_alignment="CENTER" max_size="Point(16000,-1)" layout_borders="Rect(4,8,4,0)">
+			<TextView value="Ctrl+G" min_size="Point(56,-1)" max_size="Point(56,-1)" layout_borders="Rect(2,0,6,0)"/>
+			<Button name="Kind4" label="Nano" layout_borders="Rect(0,0,6,0)"/>
+			<View view_layout="vertical" min_size="Point(220,-1)" max_size="Point(16000,-1)" layout_borders="Rect(0,0,6,0)">
+				<DropdownMenu name="Pick4" layout_borders="Rect(0,0,0,0)"/>
+			</View>
+			<Button name="Test4" label="Test" layout_borders="Rect(0,0,0,0)"/>
+		</View>
+		<TextView name="Set4" value="" max_size="Point(16000,-1)" layout_borders="Rect(68,2,4,0)"/>
+		<View view_layout="horizontal" h_alignment="LEFT" v_alignment="CENTER" max_size="Point(16000,-1)" layout_borders="Rect(4,10,4,0)">
+			<TextView value="Ctrl+End" min_size="Point(56,-1)" max_size="Point(56,-1)" layout_borders="Rect(2,0,6,0)"/>
+			<TextView value="/quit on all injected characters (fixed key)" layout_borders="Rect(0,0,0,0)"/>
+		</View>
+		<View view_layout="horizontal" h_alignment="LEFT" v_alignment="CENTER" max_size="Point(16000,-1)" layout_borders="Rect(4,4,4,0)">
+			<TextView value="Ctrl+T" min_size="Point(56,-1)" max_size="Point(56,-1)" layout_borders="Rect(2,0,6,0)"/>
+			<TextView value="team up all injected characters (the one you press on leads), again = team off" layout_borders="Rect(0,0,0,0)"/>
+		</View>
+		<TextView name="LastTitle" value="Last key press: none yet" max_size="Point(16000,-1)" layout_borders="Rect(4,12,4,2)"/>
+		<TextView name="Last0" value="" max_size="Point(16000,-1)" layout_borders="Rect(10,1,4,0)"/>
+		<TextView name="Last1" value="" max_size="Point(16000,-1)" layout_borders="Rect(10,1,4,0)"/>
+		<TextView name="Last2" value="" max_size="Point(16000,-1)" layout_borders="Rect(10,1,4,0)"/>
+		<TextView name="Last3" value="" max_size="Point(16000,-1)" layout_borders="Rect(10,1,4,0)"/>
+		<TextView name="Last4" value="" max_size="Point(16000,-1)" layout_borders="Rect(10,1,4,0)"/>
+		<TextView name="Last5" value="" max_size="Point(16000,-1)" layout_borders="Rect(10,1,4,0)"/>
+		<TextView value="A hotkey pressed on any character fires on all of them; each uses its own pick." layout_borders="Rect(4,10,4,0)"/>
+		<TextView value="Press the key again while its travel nano is running to cancel it on all characters." layout_borders="Rect(4,2,4,0)"/>
+		<TextView value="Nanos come from the nano list, items from the bag named Travel. Saved per character." layout_borders="Rect(4,2,4,2)"/>
+	</View>
+</root>

@@ -17,4 +17,5 @@ To download a zip: open the link, then click the download button (Download raw f
 
 ## Older repositories
 
+- [RTMonline/AOlauncher](https://github.com/RTMonline/AOlauncher) - retired (version 1.2). Use [AOlauncher](AOlauncher/) here instead.
 - [RTMonline/AOtravel](https://github.com/RTMonline/AOtravel) - retired (version 2.3). Use [AOtravel](AOtravel/) here instead.

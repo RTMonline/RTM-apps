@@ -1,0 +1,69 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    RTMsharp launcher — targets .NET Framework 4.8, AnyCPU/prefer-32-bit, to MATCH the original
+    AOSharp so it can use the real EasyHook runtime and inject into the 32-bit Anarchy Online client.
+    It references the person's own EasyHook + AOSharp.Bootstrap/Common binaries (bundled under libs\)
+    and performs the same RemoteHooking.Inject + IPC handshake AOSharp used. Config uses Newtonsoft.Json
+    (as the original did), not System.Text.Json.
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>RTMsharp</AssemblyName>
+    <RootNamespace>RTMsharp</RootNamespace>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>true</Prefer32Bit>
+    <!-- THE version (MAJOR.MINOR.PATCH). The only place to change it: the title bar, header, file
+         properties and the release package name (build-release.ps1) all read it from here.
+         Bump MINOR for each published release, MAJOR for big changes; see CHANGELOG.md. -->
+    <Version>1.7.0</Version>
+    <AssemblyTitle>RTMsharp Launcher</AssemblyTitle>
+    <Product>RTMsharp</Product>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <AppConfig>App.config</AppConfig>
+    <!-- Exe, taskbar and window icon (every window without its own Icon uses the exe's).
+         Built from Assets\rtmsharp-icon.png (16-256 px frames). -->
+    <ApplicationIcon>Assets\rtmsharp.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <!-- The header logo (a 136 px copy of Assets\rtmsharp-icon.png, embedded in the exe). -->
+  <ItemGroup>
+    <Resource Include="Assets\rtmsharp-logo.png" />
+  </ItemGroup>
+
+  <!-- Compiled against these (the person's own files, bundled under libs\). -->
+  <ItemGroup>
+    <Reference Include="EasyHook">
+      <HintPath>libs\EasyHook.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="AOSharp.Bootstrap">
+      <HintPath>libs\AOSharp.Bootstrap.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="AOSharp.Common">
+      <HintPath>libs\AOSharp.Common.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>libs\Newtonsoft.Json.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!-- Runtime-only dependencies copied next to the exe (native EasyHook, Serilog sinks, BCL shims). -->
+  <ItemGroup>
+    <None Include="libs\runtime\*.dll" CopyToOutputDirectory="PreserveNewest" Link="%(Filename)%(Extension)" />
+    <None Include="libs\runtime\*.exe" CopyToOutputDirectory="PreserveNewest" Link="%(Filename)%(Extension)" />
+    <None Include="libs\runtime\*.config" CopyToOutputDirectory="PreserveNewest" Link="%(Filename)%(Extension)" />
+    <!-- AOSharp.Core.dll must sit BESIDE the bootstrap (AOSharp's own layout) — the injected
+         bootstrap resolves Core relative to its folder. Keep it next to RTMsharp.exe. -->
+    <None Include="libs\plugins\*" CopyToOutputDirectory="PreserveNewest" Link="%(Filename)%(Extension)" />
+  </ItemGroup>
+
+</Project>

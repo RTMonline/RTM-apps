@@ -1,0 +1,16 @@
+# Build output
+bin/
+obj/
+publish/
+*.user
+.vs/
+
+# Runtime files (personal or generated)
+logs/
+selftest-scratch/
+shadow/
+config.json
+config.json.corrupt-*
+
+# Craft harness output
+shots/

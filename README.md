@@ -26,6 +26,7 @@ Each folder holds one app or plugin:
 |------|------------|--------|----------|
 | [AOlauncher](AOlauncher/) | Windows app for Anarchy Online multiboxing: starts several clients, logs in, selects characters and places the windows | 1.3 | [AOlauncher-v1.3.zip](AOlauncher/releases/AOlauncher-v1.3.zip) |
 | [AOtravel](AOtravel/) | AO# plugin for Anarchy Online: multibox travel hotkeys (travel nanos, items, /camp, team up, quit all) | 2.6 | [Travel-2.6.zip](AOtravel/releases/Travel-2.6.zip) |
+| [RTMsharp](RTMsharp/) | AOSharp plugin launcher, built on [AOSharp](https://gitlab.com/never-knows-best/aosharp): auto-inject per character, several clients, reload, unload at logout | 1.7 | [RTMsharp-1.7.zip](RTMsharp/releases/RTMsharp-1.7.zip) |
 
 To download a zip: open the link, then click the download button (Download raw file) at the top right.
 

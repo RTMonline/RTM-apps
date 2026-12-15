@@ -1,0 +1,67 @@
+RTMsharp - credits and third-party notices
+==========================================
+
+RTMsharp is built on AOSharp, and the zip contains files from AOSharp and from the
+libraries listed below. They belong to their authors, not to RTMsharp.
+
+
+AOSHARP - THE FOUNDATION OF RTMSHARP
+------------------------------------
+AOSharp is the plugin framework for Anarchy Online that RTMsharp is built on.
+  Authors:  Tyler Delmus and the AOSharp contributors
+  Project:  https://gitlab.com/never-knows-best/aosharp
+  Files:    AOSharp.Bootstrap.dll, AOSharp.Core.dll, AOSharp.Common.dll (+ .config files)
+
+RTMsharp uses AOSharp's runtime unchanged: AOSharp's bootstrap is what is injected into
+the game, AOSharp.Core is what plugins run on, and RTMsharp reads and writes AOSharp's
+config.json format. AOSharp's developers shared it openly for others to use and build
+on. The foundation, and the credit for it, belong to them. RTMsharp is an independent
+launcher on top of AOSharp; it is not made or supported by the AOSharp developers, so
+please report RTMsharp problems to RTMsharp, not to them.
+
+
+OTHER LIBRARIES IN THE ZIP
+--------------------------
+EasyHook 2.7 (EasyHook.dll, EasyHook32.dll, EasyHook32Svc.exe, EasyLoad32.dll)
+  Copyright (c) 2009 Christoph Husse & Copyright (c) 2012 Justin Stenning,
+  Copyright (c) 2016 EasyHook Team.  MIT License.  https://github.com/EasyHook/EasyHook
+
+Newtonsoft.Json 13.0.3 (Newtonsoft.Json.dll)
+  Copyright (c) 2007 James Newton-King.  MIT License.
+  https://github.com/JamesNK/Newtonsoft.Json
+
+HtmlAgilityPack 1.11.45 (HtmlAgilityPack.dll)
+  Copyright (c) ZZZ Projects Inc.  MIT License.
+  https://github.com/zzzprojects/html-agility-pack
+
+Serilog 3.1.1, Serilog.Sinks.Console 5.0.1, Serilog.Sinks.Debug 2.0.0,
+Serilog.Sinks.File 5.0.0 (Serilog*.dll)
+  Copyright (c) 2013-2023 Serilog Contributors.  Apache License 2.0.
+  https://github.com/serilog/serilog
+  Full license text: https://www.apache.org/licenses/LICENSE-2.0
+
+System.Buffers, System.Diagnostics.DiagnosticSource, System.Memory,
+System.Numerics.Vectors, System.Runtime.CompilerServices.Unsafe,
+System.Threading.Channels, System.Threading.Tasks.Extensions (System.*.dll)
+  Copyright (c) .NET Foundation and Contributors.  MIT License.
+  https://github.com/dotnet/runtime
+
+
+MIT LICENSE (applies to the libraries marked "MIT License" above)
+------------------------------------------------------------------
+Permission is hereby granted, free of charge, to any person obtaining a copy of this
+software and associated documentation files (the "Software"), to deal in the Software
+without restriction, including without limitation the rights to use, copy, modify,
+merge, publish, distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice shall be included in all copies
+or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
+CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR
+THE USE OR OTHER DEALINGS IN THE SOFTWARE.

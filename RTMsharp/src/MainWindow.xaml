@@ -1,0 +1,165 @@
+<Window x:Class="RTMsharp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:infra="clr-namespace:RTMsharp.Infra"
+        Title="{x:Static infra:AppInfo.Title}" Width="980" Height="560" MinWidth="640" MinHeight="320"
+        Background="{StaticResource Bg}"
+        WindowStartupLocation="CenterScreen"
+        TextOptions.TextFormattingMode="Display"
+        UseLayoutRounding="True">
+
+    <Grid Margin="0" Background="{StaticResource Bg}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header: logo, name + version on one line, the detected clients on the right. -->
+        <Border Grid.Row="0" Background="{StaticResource Panel}" Padding="12,6"
+                BorderBrush="{StaticResource Border}" BorderThickness="0,0,0,1">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Right" Text="{Binding Detected}" ToolTip="{Binding Detected}" FontSize="12"
+                           Foreground="{StaticResource Accent}" VerticalAlignment="Center"
+                           TextAlignment="Right" TextTrimming="CharacterEllipsis" MaxWidth="600" Margin="12,0,0,0"/>
+                <StackPanel Orientation="Horizontal" ToolTip="{x:Static infra:AppInfo.Subtitle}">
+                    <Image Source="Assets/rtmsharp-logo.png" Width="24" Height="24"
+                           VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality"/>
+                    <TextBlock Text="RTMsharp" FontSize="16" FontWeight="Bold" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                    <TextBlock FontSize="12" Foreground="{StaticResource SubtleFg}" Margin="6,2,0,0" VerticalAlignment="Center">
+                        <Run Text="v"/><Run Text="{x:Static infra:AppInfo.Version}"/>
+                    </TextBlock>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- Body: one toolbar line over both columns, then the two lists side by side. -->
+        <Grid Grid.Row="1" Margin="10,8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="190"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Profile actions -->
+            <StackPanel Grid.Row="0" Grid.Column="0" Orientation="Horizontal" Margin="0,0,8,6" VerticalAlignment="Center">
+                <Button Content="+ Add" Command="{Binding AddProfileCommand}" Style="{StaticResource SmallButton}"
+                        Margin="0,0,2,0" ToolTip="Add a profile (name it exactly like the character)"/>
+                <Button Content="Rename" Command="{Binding RenameProfileCommand}" Style="{StaticResource SmallButton}"/>
+                <Button Content="Delete" Command="{Binding DeleteProfileCommand}" Style="{StaticResource SmallButton}"/>
+            </StackPanel>
+
+            <!-- Options (left) and plugin actions (right). Auto-inject is per profile; unload at logout is for all.
+                 Plugin-development options (shadow copy, auto-reload) live in the Tweaks window. -->
+            <DockPanel Grid.Row="0" Grid.Column="1" Margin="0,0,0,6">
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Content="+ Add plugin…" Command="{Binding AddPluginCommand}" Style="{StaticResource SmallButton}"/>
+                    <Button Content="Remove" Style="{StaticResource SmallButton}" Margin="2,0,0,0"
+                            Command="{Binding RemovePluginCommand}"
+                            CommandParameter="{Binding SelectedItem, ElementName=PluginList}"
+                            ToolTip="Remove the selected plugin from RTMsharp and every profile (the DLL is not deleted)"/>
+                </StackPanel>
+                <WrapPanel VerticalAlignment="Center" Margin="2,0,8,0">
+                    <CheckBox Content="Auto-inject when this character logs in" Margin="0,2,20,2"
+                              IsChecked="{Binding ActiveProfile.AutoInject, Mode=TwoWay}"
+                              IsEnabled="{Binding HasProfileSelected}"
+                              Command="{Binding ToggleAutoInjectCommand}"
+                              ToolTip="Inject the ticked plugins by itself as soon as the selected character enters the game.&#x0a;Saved per character."/>
+                    <CheckBox Content="Unload plugins at logout (restored on re-login)" Margin="0,2,0,2"
+                              IsChecked="{Binding EjectOnLogout, Mode=TwoWay}"
+                              ToolTip="For all characters. When a client goes back to character select, RTMsharp unloads its plugins after a few seconds.&#x0a;This prevents the crash when you press Back to account selection or the login times out.&#x0a;Logging the same character in again on that client loads the same plugins again."/>
+                </WrapPanel>
+            </DockPanel>
+
+            <!-- Profiles -->
+            <ListBox Grid.Row="1" Grid.Column="0" Margin="0,0,8,0"
+                     ItemsSource="{Binding Profiles}"
+                     SelectedItem="{Binding ActiveProfile, Mode=TwoWay}">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <DockPanel LastChildFill="True">
+                            <TextBlock DockPanel.Dock="Left" Text="●" Foreground="{StaticResource Ok}"
+                                       Margin="0,0,6,0" VerticalAlignment="Center" ToolTip="Logged in"
+                                       Visibility="{Binding Online, Converter={StaticResource BoolToVis}}"/>
+                            <Border DockPanel.Dock="Right" Background="{StaticResource Accent}"
+                                    CornerRadius="3" Padding="4,0" Margin="4,0,0,0"
+                                    VerticalAlignment="Center" ToolTip="Auto-inject is on for this character"
+                                    Visibility="{Binding AutoInject, Converter={StaticResource BoolToVis}}">
+                                <TextBlock Text="auto" FontSize="10" Foreground="White"/>
+                            </Border>
+                            <Border DockPanel.Dock="Right" Background="{StaticResource Ok}"
+                                    CornerRadius="3" Padding="4,0" Margin="4,0,0,0"
+                                    VerticalAlignment="Center" ToolTip="Plugins are loaded in this character's client"
+                                    Visibility="{Binding Injected, Converter={StaticResource BoolToVis}}">
+                                <TextBlock Text="injected" FontSize="10" Foreground="White"/>
+                            </Border>
+                            <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis"
+                                       VerticalAlignment="Center"/>
+                        </DockPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+
+            <!-- Plugins: one line each (tick, name, path, version). Hover a row for the full path. -->
+            <ListBox x:Name="PluginList" Grid.Row="1" Grid.Column="1" ItemsSource="{Binding PluginRows}"
+                     HorizontalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <Border Background="{StaticResource Panel2}" CornerRadius="3"
+                                Padding="6,3" Margin="0,1" ToolTip="{Binding PathToolTip}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <CheckBox Grid.Column="0" IsChecked="{Binding IsEnabled, Mode=TwoWay}"
+                                          VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <TextBlock Grid.Column="1" Text="{Binding Name}" FontWeight="SemiBold" FontSize="13"
+                                           VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="300"/>
+                                <TextBlock Grid.Column="2" Text="{Binding Path}" FontSize="11" Margin="12,0,8,0"
+                                           VerticalAlignment="Center" TextTrimming="CharacterEllipsis">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+                                            <Setter Property="Foreground" Value="{StaticResource SubtleFg}"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding PathIsInvalid}" Value="True">
+                                                    <Setter Property="Foreground" Value="{StaticResource Danger}"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                                <TextBlock Grid.Column="3" Text="{Binding Version}" FontSize="11"
+                                           Foreground="{StaticResource SubtleFg}" VerticalAlignment="Center"/>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Grid>
+
+        <!-- Footer -->
+        <Border Grid.Row="2" Background="{StaticResource Panel}" Padding="10,3"
+                BorderBrush="{StaticResource Border}" BorderThickness="0,1,0,0">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <Button Content="Open logs" Command="{Binding OpenLogsCommand}"/>
+                    <Button Content="Tweaks" Command="{Binding TweaksCommand}"/>
+                    <Button Content="Eject" Command="{Binding EjectCommand}"/>
+                    <Button Content="AO" Command="{Binding LaunchGameCommand}" ToolTip="{Binding LaunchToolTip}"
+                            FontWeight="SemiBold" MinWidth="44"/>
+                    <Button Content="{Binding InjectLabel}" Style="{StaticResource AccentButton}"
+                            Command="{Binding InjectCommand}" MinWidth="120"
+                            ToolTip="Inject the ticked plugins; if this character is already injected, reload them live"/>
+                </StackPanel>
+                <TextBlock Text="{Binding Status}" ToolTip="{Binding Status}" Foreground="{StaticResource SubtleFg}"
+                           VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="0,0,10,0"/>
+            </DockPanel>
+        </Border>
+    </Grid>
+</Window>

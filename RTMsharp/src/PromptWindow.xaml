@@ -1,0 +1,17 @@
+<Window x:Class="RTMsharp.PromptWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="RTMsharp" Height="170" Width="400"
+        Background="{StaticResource Bg}"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize" ShowInTaskbar="False">
+    <StackPanel Margin="18">
+        <TextBlock x:Name="PromptLabel" Text="" TextWrapping="Wrap"/>
+        <TextBox x:Name="InputBox" Margin="0,8,0,0"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,18,0,0">
+            <Button Content="Cancel" Click="Cancel_Click" IsCancel="True" MinWidth="80"/>
+            <Button Content="OK" Style="{StaticResource AccentButton}" Click="Ok_Click"
+                    IsDefault="True" MinWidth="80"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

@@ -1,0 +1,62 @@
+<Window x:Class="RTMsharp.TweaksWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Tweaks" Width="560" SizeToContent="Height"
+        Background="{StaticResource Bg}"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize">
+    <StackPanel Margin="18">
+        <!-- Game: the client path (used by the AO button and the tweaks) and the start parameters. -->
+        <TextBlock Text="Game" FontSize="18" FontWeight="Bold"/>
+        <TextBlock Text="Anarchy Online client (AnarchyOnline.exe, or its folder):" Margin="0,8,0,4"/>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBox x:Name="ClientPathBox" Grid.Column="0" VerticalAlignment="Center"
+                     TextChanged="ClientPathBox_TextChanged"/>
+            <Button Grid.Column="1" Content="Browse…" Click="Browse_Click"/>
+        </Grid>
+        <TextBlock x:Name="PathNote" Margin="0,3,0,0" FontSize="11" TextWrapping="Wrap"
+                   Foreground="{StaticResource SubtleFg}"/>
+
+        <TextBlock Text="Start parameters for the AO button (optional):" Margin="0,10,0,4"/>
+        <TextBox x:Name="ArgsBox"/>
+        <TextBlock TextWrapping="Wrap" Margin="0,3,0,0" FontSize="11" Foreground="{StaticResource SubtleFg}"
+                   Text="Leave empty to start the game normally. Or enter the parameters from your game shortcut, e.g. IA&lt;address&gt; IP&lt;port&gt; DU. Pasting the whole shortcut line, with AnarchyOnline.exe in front, works too. Saved when you close this window."/>
+
+        <!-- Large Address Aware: works on the client above. -->
+        <Border Height="1" Background="{StaticResource Border}" Margin="0,16,0,14"/>
+        <TextBlock Text="Large Address Aware" FontSize="18" FontWeight="Bold"/>
+        <TextBlock TextWrapping="Wrap" Margin="0,6,0,0" Foreground="{StaticResource SubtleFg}"
+                   Text="Anarchy Online is a 32-bit program capped near 2 GB of memory. 'Apply tweak' flips the Large-Address-Aware flag in the client above so it can use up to ~4 GB. 'Full tweak' also NOP/jmp-patches the integrity check in Anarchy.exe, exactly like the original (refused on the newer Cheetah engine). Backups are kept. Close the game first."/>
+
+        <TextBlock x:Name="StatusText" Margin="0,10,0,0" TextWrapping="Wrap"
+                   Foreground="{StaticResource SubtleFg}"/>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0">
+            <Button Content="Check status" Click="Check_Click"/>
+            <Button Content="Full tweak" Click="FullTweak_Click"/>
+            <Button Content="Apply tweak" Style="{StaticResource AccentButton}" Click="Apply_Click"/>
+        </StackPanel>
+
+        <!-- Plugin development: bound to the main view model, so changes apply at once (all profiles). -->
+        <Border Height="1" Background="{StaticResource Border}" Margin="0,16,0,14"/>
+        <TextBlock Text="Plugin development" FontSize="18" FontWeight="Bold"/>
+        <TextBlock TextWrapping="Wrap" Margin="0,6,0,10" Foreground="{StaticResource SubtleFg}"
+                   Text="Only needed if you build your own plugins. These settings apply to all characters."/>
+
+        <CheckBox Content="Shadow-copy plugins" IsChecked="{Binding ShadowCopy, Mode=TwoWay}"/>
+        <TextBlock TextWrapping="Wrap" Margin="22,2,0,10" FontSize="11" Foreground="{StaticResource SubtleFg}"
+                   Text="The game loads copies of your plugin DLLs, so the originals aren't locked and you can rebuild them while injected. A plugin that saves settings next to its own DLL writes into the copy, and those changes are lost on reload."/>
+
+        <CheckBox Content="Reload automatically when a plugin is rebuilt" IsChecked="{Binding AutoReload, Mode=TwoWay}"/>
+        <TextBlock TextWrapping="Wrap" Margin="22,2,0,0" FontSize="11" Foreground="{StaticResource SubtleFg}"
+                   Text="Watches the DLLs of injected plugins; when you rebuild one, RTMsharp reloads the plugins in every client that uses it. Turns shadow copy on."/>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,18,0,0">
+            <Button Content="Close" IsCancel="True" Click="Close_Click" MinWidth="90"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

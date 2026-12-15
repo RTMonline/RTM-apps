@@ -1,0 +1,10 @@
+* text=auto
+
+# End-user text and PowerShell scripts: CRLF on disk (PowerShell 5.1, Notepad).
+*.txt text eol=crlf
+*.ps1 text eol=crlf
+
+# Binary assets
+*.ico binary
+*.png binary
+*.jpg binary

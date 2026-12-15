@@ -10,6 +10,7 @@ Apps and plugins by RTM, freely shared. Each folder holds one app or plugin:
 
 | Name | What it is | Latest | Download |
 |------|------------|--------|----------|
+| [AOlauncher](AOlauncher/) | Windows app for Anarchy Online multiboxing: starts several clients, logs in, selects characters and places the windows | 1.3 | [AOlauncher-v1.3.zip](AOlauncher/releases/AOlauncher-v1.3.zip) |
 | [AOtravel](AOtravel/) | AO# plugin for Anarchy Online: multibox travel hotkeys (travel nanos, items, /camp, team up, quit all) | 2.6 | [Travel-2.6.zip](AOtravel/releases/Travel-2.6.zip) |
 
 To download a zip: open the link, then click the download button (Download raw file) at the top right.

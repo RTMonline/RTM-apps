@@ -1,0 +1,281 @@
+<Window x:Class="AoLauncher.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="AO Launcher" Height="820" Width="900" Icon="ao.ico"
+        Background="#FF20242B" FontFamily="Segoe UI" FontSize="13">
+
+
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header + favorites -->
+        <StackPanel Grid.Row="0">
+            <!-- Banner header band: art background + dark scrim so the title reads -->
+            <Border Height="72" CornerRadius="8" Margin="0,0,0,12"
+                    BorderBrush="{StaticResource Line}" BorderThickness="1">
+                <Border.Background>
+                    <ImageBrush ImageSource="ao_banner.jpg" Stretch="UniformToFill" AlignmentY="Top"/>
+                </Border.Background>
+                <Grid>
+                    <Border CornerRadius="8">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                <GradientStop Color="#D8000000" Offset="0.0"/>
+                                <GradientStop Color="#70000000" Offset="0.55"/>
+                                <GradientStop Color="#28000000" Offset="1.0"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                    </Border>
+                    <Grid Margin="14,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                            <TextBlock Text="AO Launcher" FontSize="22" FontWeight="Bold" Foreground="White"/>
+                            <TextBlock x:Name="HeaderVersion" FontSize="11" Foreground="#FFD7DCE4" Margin="2,0,0,0"/>
+                        </StackPanel>
+                        <Button Grid.Column="1" Content="Settings" Click="OpenSettings_Click" VerticalAlignment="Center"/>
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <!-- Favorites (pinned loadouts). Collapses to nothing when empty. -->
+            <ItemsControl x:Name="FavoritesPanel" ItemsSource="{Binding Favorites}"
+                          Visibility="Collapsed" Margin="0,0,0,10">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Background="{StaticResource Card}" BorderBrush="{StaticResource Line}" BorderThickness="1"
+                                CornerRadius="8" Padding="10,6" Margin="0,0,8,8" Width="150"
+                                MouseLeftButtonUp="Favorite_Click" Cursor="Hand">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold"
+                                               TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock Text="{Binding LayoutName}" Foreground="{StaticResource Muted}" FontSize="11"/>
+                                </StackPanel>
+                                <Button Grid.Column="1" Content="&#x00D7;" VerticalAlignment="Top"
+                                        Click="UnpinFavorite_Click" ToolTip="Unpin"
+                                        Background="Transparent" BorderThickness="0" Padding="4,0"
+                                        Foreground="{StaticResource Muted}" FontSize="14"/>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+
+        <!-- Layout + Loadout bar -->
+        <Border Grid.Row="1" Background="{StaticResource Card}" CornerRadius="8" Padding="12" Margin="0,0,0,10"
+                BorderBrush="{StaticResource Line}" BorderThickness="1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="100"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="250"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Layout:" Grid.Column="0" Margin="0,0,8,0"/>
+                <ComboBox Grid.Column="1" ItemsSource="{Binding Layouts}"
+                          SelectedItem="{Binding CurrentLayout, Mode=TwoWay}" DisplayMemberPath="Name"/>
+                <TextBlock Text="Loadout:" Grid.Column="2" Margin="16,0,8,0"/>
+                <ComboBox Grid.Column="3" ItemsSource="{Binding AllLoadouts}"
+                          SelectedItem="{Binding CurrentLoadout, Mode=TwoWay}" DisplayMemberPath="Display"/>
+                <TextBox Grid.Column="4" x:Name="LoadoutName" Margin="16,0,0,0" VerticalAlignment="Center"
+                         ToolTip="Loadout name to save"/>
+                <Button Grid.Column="5" x:Name="StarButton" Content="&#x2606;" FontSize="15" Margin="12,0,0,0"
+                        Click="TogglePin_Click" IsEnabled="False" ToolTip="Select a loadout to pin it"/>
+                <Button Grid.Column="6" Content="Save Loadout" Click="SaveLoadout_Click"/>
+                <Button Grid.Column="7" Content="Delete" Click="DeleteLoadout_Click"/>
+            </Grid>
+        </Border>
+
+        <!-- Builder: labelled cards, two per row so large teams don't run too tall -->
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+            <ItemsControl ItemsSource="{Binding Rows}" VerticalAlignment="Top">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Columns="2"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Background="{StaticResource Card}" CornerRadius="8" Padding="10,8" Margin="3,0,3,6"
+                                BorderBrush="{StaticResource Line}" BorderThickness="1">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="95"/>
+                                    <ColumnDefinition Width="145"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="{Binding Label}" FontWeight="SemiBold"
+                                           Foreground="{StaticResource Accent}" VerticalAlignment="Center"/>
+                                <StackPanel Grid.Column="1" Margin="0,0,10,0">
+                                    <TextBlock Text="ACCOUNT" Style="{StaticResource Label}"/>
+                                    <ComboBox ItemsSource="{Binding DataContext.AccountLabels,
+                                                RelativeSource={RelativeSource AncestorType=Window}}"
+                                              SelectedItem="{Binding CredentialTarget, Mode=TwoWay}"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="2" Margin="0,0,10,0" HorizontalAlignment="Left">
+                                    <TextBlock Text="CHAR#" Style="{StaticResource Label}"/>
+                                    <TextBox Text="{Binding CharacterSlot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                             MaxLength="2"/>
+                                </StackPanel>
+                                <TextBlock Grid.Column="3" Text="{Binding Status}" Foreground="{StaticResource Accent}"
+                                           VerticalAlignment="Center" TextWrapping="Wrap"/>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+        <!-- Layout editor (rectangles, set once) -->
+        <Expander Grid.Row="3" Style="{StaticResource Expander}"
+                  Header="Screen Layout (where each position sits)">
+            <StackPanel Margin="0,8,0,0">
+                <TextBlock Text="X / Y = window top-left.   W / H = client (game) resolution, e.g. 1600 x 1040."
+                           Style="{StaticResource Label}" Margin="0,0,0,6"/>
+                <ItemsControl ItemsSource="{Binding CurrentLayout.Positions}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Margin="0,0,0,6">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="130"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="{Binding Label}" VerticalAlignment="Center"/>
+                                <UniformGrid Grid.Column="1" Rows="1" Columns="4">
+                                    <TextBox Text="{Binding X, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,4,0"/>
+                                    <TextBox Text="{Binding Y, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,4,0"/>
+                                    <TextBox Text="{Binding W, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,4,0"/>
+                                    <TextBox Text="{Binding H, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,4,0"/>
+                                </UniformGrid>
+                                <Button Grid.Column="2" Content="Capture (3s)" Click="CapturePos_Click"/>
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <Grid Margin="0,4,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="140"/>
+                        <ColumnDefinition Width="44"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Button Grid.Column="0" Content="Save layouts" Margin="0" Click="SaveLayouts_Click"/>
+                    <Button Grid.Column="1" Content="Delete layout" Click="DeleteLayout_Click"
+                            ToolTip="Delete the layout selected in the Layout box (and its loadouts)"/>
+                    <TextBlock Grid.Column="2" Text="New layout:" HorizontalAlignment="Right" Margin="0,0,6,0"
+                               Foreground="{StaticResource Muted}"/>
+                    <TextBox Grid.Column="3" x:Name="NewLayoutName" Margin="0" VerticalAlignment="Center"
+                             ToolTip="Name of the new layout"/>
+                    <TextBox Grid.Column="4" x:Name="NewLayoutCount" Text="4" Margin="4,0,0,0" MaxLength="1"
+                             VerticalAlignment="Center" ToolTip="Number of clients (1 to 8)"/>
+                    <Button Grid.Column="5" Content="Add" Click="AddLayout_Click"
+                            ToolTip="Add a layout with this many clients, tiled side by side"/>
+                </Grid>
+            </StackPanel>
+        </Expander>
+
+        <!-- Accounts -->
+        <Expander Grid.Row="4" Style="{StaticResource Expander}"
+                  Header="Accounts (saved to Windows Credential Manager)">
+            <StackPanel Margin="0,8,0,0">
+                <!-- Saved accounts: click to edit, x to delete. -->
+                <ItemsControl ItemsSource="{Binding AccountLabels}" Margin="0,0,0,4">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Background="{StaticResource Card}" BorderBrush="{StaticResource Line}" BorderThickness="1"
+                                    CornerRadius="10" Padding="10,2,2,2" Margin="0,0,6,6"
+                                    MouseLeftButtonUp="AccountChip_Click" Cursor="Hand" ToolTip="Click to edit">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{Binding}"/>
+                                    <Button Content="&#x00D7;" Click="DeleteAccount_Click" ToolTip="Delete this account"
+                                            Background="Transparent" BorderThickness="0" Padding="5,0" Margin="4,0,0,0"
+                                            Foreground="{StaticResource Muted}" FontSize="14"/>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                        <TextBlock Text="LABEL (name shown in the launcher)" Style="{StaticResource Label}"/>
+                        <TextBox x:Name="AcctLabel"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Margin="0,0,8,0">
+                        <TextBlock Text="USERNAME (account name)" Style="{StaticResource Label}"/>
+                        <TextBox x:Name="AcctUser"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" Margin="0,0,8,0">
+                        <TextBlock Text="PASSWORD" Style="{StaticResource Label}"/>
+                        <PasswordBox x:Name="AcctPass" Background="{StaticResource Field}" Foreground="{StaticResource Ink}"
+                                     BorderBrush="{StaticResource Line}" Padding="5,3" Margin="0,0,0,4"
+                                     CaretBrush="{StaticResource Ink}"/>
+                    </StackPanel>
+                    <Button Grid.Column="3" Content="Save account" VerticalAlignment="Bottom"
+                            Margin="0,0,0,4" Click="SaveAccount_Click"/>
+                </Grid>
+            </StackPanel>
+        </Expander>
+
+        <!-- Launch (with per-session helper toggles) -->
+        <StackPanel Grid.Row="5">
+            <StackPanel Orientation="Horizontal" Margin="0,12,0,8">
+                <CheckBox Content="Launch AutoHotkey script with clients"
+                          IsChecked="{Binding LaunchAhk, Mode=TwoWay}"
+                          Foreground="{StaticResource Ink}" VerticalContentAlignment="Center"/>
+                <CheckBox Content="Launch AOSharp with clients"
+                          IsChecked="{Binding LaunchAoSharp, Mode=TwoWay}"
+                          Foreground="{StaticResource Ink}" Margin="24,0,0,0" VerticalContentAlignment="Center"/>
+            </StackPanel>
+            <Button Content="LAUNCH" FontSize="15" FontWeight="SemiBold" Height="42"
+                    Background="{StaticResource Accent}" Foreground="White"
+                    Click="Launch_Click" x:Name="LaunchButton"/>
+        </StackPanel>
+
+        <!-- Log (collapsible, default collapsed) -->
+        <Expander Grid.Row="6" Style="{StaticResource Expander}" IsExpanded="False" Header="Log">
+            <TextBox x:Name="LogBox" Margin="0,8,0,0" Height="150" IsReadOnly="True"
+                     VerticalScrollBarVisibility="Auto" TextWrapping="Wrap"
+                     Background="{StaticResource Field}" Foreground="{StaticResource Muted}" FontFamily="Consolas"/>
+        </Expander>
+    </Grid>
+</Window>
